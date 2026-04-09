@@ -198,11 +198,8 @@ function App() {
         const data = await response.json();
         const normalized = data.map(normalizeEntry);
         setRecords(normalized);
-
-        if (normalized.length > 0) {
-          setCurrentIndex(0);
-          setForm(formFromEntry(normalized[0]));
-        }
+        setCurrentIndex(normalized.length);
+        setForm(initialForm);
       } catch (error) {
         setMessage("Backend not connected. Please start server and check MongoDB URI.");
       }
