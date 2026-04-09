@@ -1,39 +1,75 @@
-# ISBN React UI
+# ISBN App - React Native + Electron
 
-This is a Vite React app for entry form data. It is configured to deploy as a static site.
+Multi-platform app built with **React Native** (Expo) for Mobile & **Electron** for Desktop.
 
-## Local use
+## 🚀 Features
 
-1. Run `npm install`
-2. Run `npm run dev`
-3. Open the local URL shown in the terminal
+- **📱 Mobile**: iOS & Android support via Expo
+- **🖥️ Desktop**: Windows support via Electron
+- **📚 ISBN Management**: Secure password-protected ISBN database
+- **📋 Entries Form**: Comprehensive data entry forms
+- **💾 Local Storage**: Data persists across sessions
 
-## Build
+## 📋 Prerequisites
 
-- Run `npm run build`
-- The generated static site is in `dist/`
+- **Node.js** (v16+) and **npm**
+- **Expo CLI**: `npm install -g expo-cli`
 
-## Deploy to GitHub Pages
+## 🛠️ Installation
 
-1. Create a GitHub repository for this project
-2. Add it as a remote in this folder:
-   ```bash
-   git remote add origin https://github.com/<your-user>/<your-repo>.git
-   ```
-3. Commit and push the code:
-   ```bash
-   git add .
-   git commit -m "Prepare deploy"
-   git push -u origin main
-   ```
-4. Deploy:
-   ```bash
-   npm run deploy
-   ```
+```bash
+npm install
+```
 
-After that, your app will be available at `https://<your-user>.github.io/<your-repo>/`.
+## ▶️ Running the App
 
-## Note
+### Mobile Development
+```bash
+npm start          # Start Expo dev server
+npm run android    # Run on Android emulator
+npm run ios        # Run on iOS simulator
+npm run web        # Run on web browser
+```
 
-- This app currently saves data in the browser `localStorage`.
-- Data will remain only in the same browser and machine.
+### Desktop (Windows)
+```bash
+npm run electron-dev    # Start Expo + Electron
+npm run electron        # Electron only (requires built assets)
+```
+
+## 🔐 Security
+
+- **ISBN App** requires password: `isbn2026`
+- Modify in `src/screens/ISBNScreen.jsx` line 7
+
+## 📦 Building
+
+### Web
+```bash
+npm run build
+```
+
+### Windows Installer
+```bash
+npm run package:win
+```
+
+## 📁 Structure
+
+```
+src/
+├── screens/
+│   ├── ISBNScreen.jsx
+│   └── EntriesScreen.jsx
+├── storage.js
+App.jsx
+electron/
+├── main.js
+└── preload.js
+```
+
+## 📝 Notes
+
+- Uses AsyncStorage for data persistence
+- Single codebase for all platforms
+- Data stored locally on device
